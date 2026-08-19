@@ -1,0 +1,79 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — UBITS recruiting console
+   Values calibrated against the reference screen capture.
+--------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --color-bg-app: #f3f3f4;
+  --color-surface: #ffffff;
+  --color-surface-nav: #111827;
+  --color-surface-panel: #f2f2f4;
+
+  /* Typography */
+  --color-text-strong: #08090a;
+  --color-text-primary: #303a47;
+  --color-text-secondary: #5c646f;
+  --color-text-muted: #7a8290;
+  --color-text-nav: rgba(255, 255, 255, 0.9);
+  --color-text-nav-dim: #8b92a0;
+
+  /* Borders */
+  --color-border: #d0d2d5;
+  --color-border-soft: #e4e6e9;
+  --color-border-hairline: #e9eaec;
+
+  /* States */
+  --color-positive: #328e2c;
+  --color-positive-bg: #e8f8e4;
+  --color-positive-border: #8ed186;
+  --color-negative: #e9343c;
+  --color-info: #0c5bef;
+  --color-info-bg: #e7effe;
+  --color-warning: #f2811d;
+  --color-warning-bg: #fff4e0;
+  --color-warning-dot: #ff7b0d;
+
+  /* Score tone scale — mirrors --color-positive (already covers "high") */
+  --color-score-mid: #e2960f;
+  --color-score-mid-bg: #fdf1dc;
+  --color-score-low: #d8564a;
+  --color-score-low-bg: #fbe8e6;
+
+  /* Candidate card */
+  --color-cand-bg: #f8f8fa;
+  --color-cand-border: #ececef;
+  --color-chip-danger: #ee4b5e;
+  --color-score-chip: #eeeff1;
+
+  /* Accent pills */
+  --color-pill-bg: #efedfd;
+  --color-pill-border: #d8d4fa;
+
+  /* Logout */
+  --color-danger-solid: #ea2027;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-rail: 22px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-stage: 0 3px 10px rgba(15, 23, 42, 0.07);
+  --shadow-group: 0 2px 6px rgba(15, 23, 42, 0.07);
+  --shadow-tab: 0 -3px 10px rgba(15, 23, 42, 0.06);
+  --shadow-logout: 0 6px 16px rgba(234, 32, 39, 0.35);
+
+  /* Layout */
+  --rail-width: 99px;
+  --rail-inset: 8px;
+  --shell-gutter: 32px;
+
+  /* Motion */
+  --duration-fast: 140ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

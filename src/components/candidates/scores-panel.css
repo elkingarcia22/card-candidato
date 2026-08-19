@@ -1,0 +1,121 @@
+/* ---- All-scores panel (inside .popover) ---------------------------------
+   Same language as the rejection panel: a small neutral chip instead of a
+   shouting uppercase label. Colour lives only on the meter fill — the
+   number itself stays neutral so it doesn't duplicate that signal.        */
+.sp__head {
+  padding: 14px 16px 11px;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+.sp__stage {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 7px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-score-chip);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sp__name {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sp__list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 12px 16px;
+  list-style: none;
+}
+
+.sp__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.sp__row + .sp__row {
+  border-top: 1px solid #f2f2f4;
+}
+
+.sp__label {
+  color: var(--color-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.sp__meter {
+  grid-row: 3;
+  overflow: hidden;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: #ebecee;
+}
+
+.sp__meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.sp__meter-fill--high { background: var(--color-positive); }
+.sp__meter-fill--mid  { background: var(--color-score-mid); }
+.sp__meter-fill--low  { background: var(--color-score-low); }
+
+.sp__number {
+  grid-row: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.sp__number-value {
+  color: var(--color-text-strong);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sp__number-max {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+/* Promedio closes the panel as a toned pill — the one place in this panel
+   colour is allowed to speak, since it's the single takeaway number. */
+.sp__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px 12px;
+  border-top: 1px solid var(--color-border-hairline);
+  background: #fbfbfc;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.sp__foot-label {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sp__foot-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.sp__foot-pill--high { background: var(--color-positive-bg); color: var(--color-positive); }
+.sp__foot-pill--mid  { background: var(--color-score-mid-bg); color: var(--color-score-mid); }
+.sp__foot-pill--low  { background: var(--color-score-low-bg); color: var(--color-score-low); }

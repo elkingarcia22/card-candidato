@@ -1,0 +1,152 @@
+/* ---- Candidate card -----------------------------------------------------
+   Four distinct zones, top to bottom: identity, profile facts, evaluation
+   summary, outcome. Each owns its row so unrelated facts never run together
+   on one line — the outcome zone gets a hairline to read as a separate group
+   from "who this person is" above it. No avatar: every row shares the same
+   left edge instead of some being indented under a name that starts at an
+   offset.                                                                  */
+.cand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--color-cand-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cand-bg);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.cand:hover {
+  border-color: #d9dade;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Who -------------------------------------------------------------------- */
+.cand__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+
+.cand__name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-strong);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cand__menu {
+  flex-shrink: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.cand__menu:hover {
+  color: var(--color-text-primary);
+}
+
+.cand__meta {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cand__meta span {
+  margin: 0 2px;
+  color: var(--color-text-muted);
+}
+
+/* What they scored — its own row, never sharing a line with profile facts
+   or the outcome, so it can grow to more scores without crowding either. */
+.scores {
+  align-self: flex-start;
+}
+
+/* Outcome — separated by a hairline: this is the one zone with color. */
+.cand__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-hairline);
+}
+
+.cand__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cand__status--rejected {
+  background: var(--color-chip-danger);
+  color: #ffffff;
+}
+
+.cand__status--waiting,
+.cand__status--progress {
+  background: var(--color-pill-bg);
+  color: #3d3577;
+}
+
+.cand__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* The action is a plain link, never fused into the status pill above:
+   different shape and color so "what happened" and "see why" don't blend. */
+.cand__reason {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--color-info);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cand__reason:hover {
+  color: #0a4bc7;
+  text-decoration: underline;
+}
+
+.cand__reason-icon {
+  transform: rotate(-90deg);
+}
+
+.cand__reason[aria-expanded='true'] .cand__reason-icon {
+  transform: rotate(90deg);
+}
