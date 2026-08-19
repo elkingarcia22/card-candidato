@@ -10,6 +10,12 @@ export interface RejectionDetail {
   by: string;
   when: string;
   notified: string;
+  /**
+   * Only set for operational failures with a real fix (an invitation that
+   * timed out, say) — never for a genuine assessment. A human "no encaja"
+   * or a Serena fit analysis stands; there's nothing to offer a button for.
+   */
+  action?: { label: string };
 }
 
 export interface Score {
@@ -83,6 +89,7 @@ export const CANDIDATES: Record<string, readonly Candidate[]> = {
         by: 'Serena IA',
         when: 'hace 6 meses',
         notified: 'No aplica',
+        action: { label: 'Reenviar invitación' },
       },
     },
     {
@@ -134,6 +141,7 @@ export const CANDIDATES: Record<string, readonly Candidate[]> = {
         by: 'Serena IA',
         when: 'hace 6 meses',
         notified: 'No aplica',
+        action: { label: 'Reenviar invitación' },
       },
     },
   ],

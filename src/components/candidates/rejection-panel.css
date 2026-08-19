@@ -93,6 +93,15 @@
   font-weight: 700;
 }
 
+/* Facts + the recovery action (when there is one) share one capsule: the
+   background and rounded bottom corners live here, not on the facts list
+   alone, so an appended action reads as part of the same closing block. */
+.rp__bottom {
+  border-top: 1px solid var(--color-border-hairline);
+  background: #fbfbfc;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
 /* Facts — a vertical list, not a 3-column grid: a value like an email
    ("jperez@valuapp.io") gets the panel's full width instead of a squeezed
    ~100px column, so it never has to truncate. */
@@ -102,9 +111,6 @@
   gap: 9px;
   margin: 0;
   padding: 12px 16px 14px;
-  border-top: 1px solid var(--color-border-hairline);
-  background: #fbfbfc;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 .rp__fact {
@@ -138,4 +144,32 @@
   text-align: right;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* Recovery action — plain text, no icon: this is the one true call to
+   action in the panel, so it reads as a button, not another fact. */
+.rp__action {
+  padding: 0 16px 14px;
+}
+
+.rp__action-button {
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-info);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.rp__action-button:hover:not(:disabled) {
+  background: #0a4bc7;
+}
+
+.rp__action-button:disabled {
+  background: var(--color-positive-bg);
+  color: var(--color-positive);
+  cursor: default;
 }

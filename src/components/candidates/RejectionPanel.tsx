@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { RichText } from '../../lib/richText';
 import { BellIcon, ClockIcon, UserIcon } from '../ui/LineIcons';
 import type { RejectionDetail } from '../../data/candidates';
@@ -10,6 +11,8 @@ interface RejectionPanelProps {
 }
 
 export function RejectionPanel({ candidateName, detail, onClose }: RejectionPanelProps) {
+  const [sent, setSent] = useState(false);
+
   return (
     <>
       <header className="rp__head">
@@ -27,29 +30,46 @@ export function RejectionPanel({ candidateName, detail, onClose }: RejectionPane
         <RichText value={detail.feedback} />
       </div>
 
-      <dl className="rp__facts">
-        <div className="rp__fact">
-          <dt>
-            <UserIcon size={13} className="rp__fact-icon" />
-            Rechazado por
-          </dt>
-          <dd>{detail.by}</dd>
-        </div>
-        <div className="rp__fact">
-          <dt>
-            <ClockIcon size={13} className="rp__fact-icon" />
-            Fecha de rechazo
-          </dt>
-          <dd>{detail.when}</dd>
-        </div>
-        <div className="rp__fact">
-          <dt>
-            <BellIcon size={13} className="rp__fact-icon" />
-            Notificación
-          </dt>
-          <dd>{detail.notified}</dd>
-        </div>
-      </dl>
+      <div className="rp__bottom">
+        <dl className="rp__facts">
+          <div className="rp__fact">
+            <dt>
+              <UserIcon size={13} className="rp__fact-icon" />
+              Rechazado por
+            </dt>
+            <dd>{detail.by}</dd>
+          </div>
+          <div className="rp__fact">
+            <dt>
+              <ClockIcon size={13} className="rp__fact-icon" />
+              Fecha de rechazo
+            </dt>
+            <dd>{detail.when}</dd>
+          </div>
+          <div className="rp__fact">
+            <dt>
+              <BellIcon size={13} className="rp__fact-icon" />
+              Notificación
+            </dt>
+            <dd>{detail.notified}</dd>
+          </div>
+        </dl>
+
+        {/* Only rendered for recoverable outcomes — see the field's comment
+            in data/candidates.ts. A plain text button, no icon. */}
+        {detail.action && (
+          <div className="rp__action">
+            <button
+              type="button"
+              className="rp__action-button"
+              disabled={sent}
+              onClick={() => setSent(true)}
+            >
+              {sent ? 'Invitación reenviada' : detail.action.label}
+            </button>
+          </div>
+        )}
+      </div>
     </>
   );
 }
